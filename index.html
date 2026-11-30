@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Design Challenge — 100 Soal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">CSS</span>
+        <span class="brand-title">CSS Design Challenge</span>
+      </div>
+      <div class="hud" id="hud" hidden>
+        <div class="hud-item">
+          <span class="hud-label">Soal</span>
+          <span class="hud-value" id="question-counter">1 / 100</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Skor</span>
+          <span class="hud-value" id="score-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Streak</span>
+          <span class="hud-value" id="streak-value">0🔥</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- 1. HALAMAN UTAMA -->
+      <section id="home-screen" class="card screen active">
+        <div class="pill">100 Soal Interaktif • Edisi Pink • Putih • Hitam</div>
+        <h1 class="hero-title">CSS Design <span>Challenge</span></h1>
+        <p class="hero-desc">
+          Uji pemahamanmu tentang fungsi berbagai properti CSS modern—mulai dari layout, tipografi, warna, animasi, hingga responsivitas—dalam <strong>100 soal menantang</strong>!
+        </p>
+
+        <div class="stats-preview">
+          <div class="stat-box">
+            <strong>100</strong>
+            <span>Total Soal</span>
+          </div>
+          <div class="stat-box">
+            <strong>+10</strong>
+            <span>Poin / Jawaban</span>
+          </div>
+          <div class="stat-box">
+            <strong>HP & PC</strong>
+            <span>Responsif</span>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-start" class="btn btn-primary">Mulai Permainan</button>
+          <button id="btn-instructions" class="btn btn-outline">Instruksi</button>
+        </div>
+      </section>
+
+      <!-- 2. INSTRUKSI -->
+      <section id="instruction-screen" class="card screen">
+        <div class="pill">Petunjuk Bermain</div>
+        <h2>Cara Bermain CSS Design Challenge</h2>
+        <ul class="instruction-list">
+          <li>Terdapat <strong>100 soal</strong> pilihan ganda tentang fungsi properti CSS.</li>
+          <li>Pilih salah satu dari 4 opsi jawaban yang paling tepat menggambarkan fungsi properti yang ditampilkan.</li>
+          <li>Setiap jawaban benar memberikan <strong>10 poin</strong> (plus bonus streak setiap 5 jawaban benar berturut-turut).</li>
+          <li>Kamu akan langsung mendapatkan <strong>feedback</strong> benar/salah beserta penjelasan singkat fungsi propertinya.</li>
+          <li>Setelah soal ke-100 selesai, halaman <strong>Hasil Akhir</strong> akan menampilkan total skor, akurasi, dan tombol <strong>Main Kembali</strong>.</li>
+        </ul>
+        <div class="btn-group">
+          <button id="btn-start-from-info" class="btn btn-primary">Mulai Sekarang</button>
+          <button id="btn-back-home" class="btn btn-outline">Kembali</button>
+        </div>
+      </section>
+
+      <!-- 3. PERMAINAN -->
+      <section id="game-screen" class="card screen">
+        <div class="progress-wrapper">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-meta">
+          <span class="category-tag" id="category-tag">Layout</span>
+          <span class="difficulty-tag" id="difficulty-tag">Dasar</span>
+        </div>
+
+        <div class="prompt-box">
+          <p class="prompt-label">Apa fungsi utama dari properti CSS berikut?</p>
+          <code class="css-property-code" id="property-display">display: flex;</code>
+        </div>
+
+        <div class="options-grid" id="options-container"></div>
+
+        <!-- FEEDBACK -->
+        <div class="feedback-box" id="feedback-box" hidden>
+          <div class="feedback-header">
+            <span id="feedback-status" class="feedback-status">Benar!</span>
+            <span id="feedback-points" class="feedback-points">+10 poin</span>
+          </div>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+          <button id="btn-next" class="btn btn-primary btn-next">Soal Berikutnya →</button>
+        </div>
+      </section>
+
+      <!-- 4. HASIL AKHIR -->
+      <section id="result-screen" class="card screen">
+        <div class="pill">Permainan Selesai</div>
+        <h2>Hasil Akhir Kamu</h2>
+        <p id="result-rank" class="result-rank">CSS Master!</p>
+
+        <div class="result-summary">
+          <div class="result-item">
+            <span>Skor Akhir</span>
+            <strong id="final-score">0</strong>
+          </div>
+          <div class="result-item">
+            <span>Jawaban Benar</span>
+            <strong id="final-correct">0 / 100</strong>
+          </div>
+          <div class="result-item">
+            <span>Akurasi</span>
+            <strong id="final-accuracy">0%</strong>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-restart" class="btn btn-primary">Main Kembali</button>
+          <button id="btn-result-home" class="btn btn-outline">Halaman Utama</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      CSS Design Challenge • Tema Pink, Putih & Hitam
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
